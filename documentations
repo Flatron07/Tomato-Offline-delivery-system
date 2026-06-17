@@ -1,0 +1,131 @@
+# Tomato - Food Ordering App
+
+A desktop food ordering application built with **Python, Tkinter, MySQL, NumPy, and Matplotlib**.
+
+## Features
+
+### Authentication
+
+* User registration and login
+* MySQL database integration
+
+### Restaurant Browsing
+
+* Multiple restaurants and cuisines
+* Dynamic menu loading
+
+### Cart Management
+
+* Add/remove items
+* Quantity management
+* Automatic bill calculation
+
+### Coupon System
+
+Supported coupons:
+
+* FOOD10 → 10% off
+* TRY20 → 20% off
+* SAVE50 → ₹50 off
+* DINNER30 → 30% off (max ₹100)
+* TOMATO5 → 5% off
+
+### Checkout
+
+* Delivery address input
+* Coupon validation
+* Final bill generation
+* Estimated delivery time
+
+### Ratings Dashboard
+
+* Interactive pie chart visualization
+* Built using Matplotlib
+* Dynamic ratings generation
+
+### UI Features
+
+* Light Theme
+* Dark Theme
+* One-click theme switching
+
+## Tech Stack
+
+* Python
+* Tkinter
+* MySQL
+* NumPy
+* Matplotlib
+
+## Installation
+
+### Requirements
+
+* Python 3.x
+* MySQL Server
+
+### Install Dependencies
+
+```bash
+pip install mysql-connector-python numpy matplotlib
+```
+
+### Database Setup
+
+```sql
+CREATE DATABASE tomato_app;
+
+USE tomato_app;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(100) NOT NULL
+);
+```
+
+### Run
+
+```bash
+python main.py
+```
+
+## Architecture
+
+### Core Components
+
+* `db_conn()` → Database connection
+* `register_user()` → User registration
+* `check_login()` → Authentication
+* `apply_theme()` → Theme management
+* `calculate_discounted_total()` → Coupon processing
+* `LoginWindow` → Login & registration interface
+* `MainApp` → Restaurant, cart, checkout, and ratings management
+
+### Data Storage
+
+* Restaurants stored as Python dictionaries
+* Cart maintained in session memory
+* Users stored in MySQL database
+
+## Current Limitations
+
+* Passwords stored in plain text
+* Hardcoded database credentials
+* Ratings are randomly generated
+* Orders are not persisted in the database
+* Intended primarily as an academic/demo project
+
+## Future Improvements
+
+* Password hashing
+* Order history system
+* Database-backed ratings and reviews
+* Restaurant search and filtering
+* Menu item images
+* Admin dashboard
+* Persistent order management
+
+## Author
+
+Bhaskar Negi
